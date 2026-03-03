@@ -1,0 +1,4 @@
+# Sandbox container dependencies (no database, no AI SDKs)
+fastapi[standard]>=0.115.0
+uvicorn[standard]>=0.32.0
+playwright>=1.48.0

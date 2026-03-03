@@ -1,0 +1,28 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# Dockerfile.sandbox — Isolated Playwright Microservice
+# ═══════════════════════════════════════════════════════════════════════════
+# Uses the official Microsoft Playwright image with Chromium pre-installed.
+# This container has ZERO database dependencies. It accepts a URL, runs a
+# headless browser scan, and returns JSON.
+
+FROM mcr.microsoft.com/playwright/python:v1.48.0-noble
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# ── Python dependencies (minimal — no SQLModel, no psycopg2, no genai) ──
+COPY requirements.sandbox.txt requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+# ── Sandbox microservice code ────────────────────────────────────────────
+COPY sandbox_service/ .
+
+# ── Non-root user ────────────────────────────────────────────────────────
+RUN adduser --disabled-password --gecos "" sandboxuser
+USER sandboxuser
+
+EXPOSE 8001
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]

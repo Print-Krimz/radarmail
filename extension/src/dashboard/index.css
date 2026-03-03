@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --rm-bg-primary: #050a18;
+  --rm-bg-secondary: #0c1425;
+  --rm-bg-card: rgba(15, 23, 42, 0.75);
+  --rm-border: rgba(99, 102, 241, 0.15);
+  --rm-text-primary: #e2e8f0;
+  --rm-text-muted: #64748b;
+  --rm-accent: #818cf8;
+  --rm-safe: #34d399;
+  --rm-suspicious: #fbbf24;
+  --rm-malicious: #f87171;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    "Inter",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--rm-bg-primary);
+  color: var(--rm-text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dashboard-card {
+  background: var(--rm-bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--rm-border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+/* Recharts overrides */
+.recharts-text {
+  fill: #94a3b8 !important;
+  font-size: 11px;
+}
+.recharts-cartesian-grid line {
+  stroke: rgba(255, 255, 255, 0.06);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out both;
+}

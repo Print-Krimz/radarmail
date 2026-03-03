@@ -1,0 +1,34 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# Dockerfile.api — Main FastAPI Application (lightweight, no Playwright)
+# ═══════════════════════════════════════════════════════════════════════════
+
+FROM python:3.11-slim AS base
+
+# Prevent Python from writing .pyc and enable unbuffered output
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# ── System dependencies (PostgreSQL client libs for psycopg2) ─────────────
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        libpq-dev gcc && \
+    rm -rf /var/lib/apt/lists/*
+
+# ── Python dependencies ──────────────────────────────────────────────────
+COPY requirements.api.txt requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+# ── Application code ─────────────────────────────────────────────────────
+COPY app/ app/
+COPY alembic/ alembic/
+COPY alembic.ini .
+
+# ── Non-root user ────────────────────────────────────────────────────────
+RUN adduser --disabled-password --gecos "" appuser
+USER appuser
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

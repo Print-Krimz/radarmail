@@ -1,0 +1,125 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# RadarMail — Docker Compose (Network-Isolated Architecture)
+# ═══════════════════════════════════════════════════════════════════════════
+#
+# Network Topology:
+#
+#   ┌─────────────────┐     core_network     ┌──────────┐
+#   │   api (FastAPI)  │◄───────────────────►│ db (PG)  │
+#   │   port 8000      │                     └──────────┘
+#   │                  │
+#   │                  │   sandbox_network    ┌───────────────┐
+#   │                  │◄───────────────────►│ sandbox (PW)  │
+#   └─────────────────┘                      │ port 8001     │
+#                                            │ non-root      │
+#         db has NO route to sandbox          │ cap_drop: ALL │
+#         sandbox has NO route to db          └───────────────┘
+#
+# ═══════════════════════════════════════════════════════════════════════════
+
+services:
+  # ── PostgreSQL Database ─────────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: radarmail
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-radarmail_secret}
+      POSTGRES_DB: radarmail
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - core_network # ← DB is ONLY on the core network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U radarmail"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # ── Redis Cache ─────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - core_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # ── Main FastAPI Application ────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://radarmail:${POSTGRES_PASSWORD:-radarmail_secret}@db:5432/radarmail
+      SANDBOX_URL: http://sandbox:8001 # internal Docker hostname
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./app:/app/app
+      - ./sandbox_service:/app/sandbox_service
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      sandbox:
+        condition: service_started
+    networks:
+      - core_network # ← can reach the database & redis
+      - sandbox_network # ← can reach the sandbox
+    command:
+      [
+        "uvicorn",
+        "app.main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--reload",
+      ]
+
+  # ── Isolated Playwright Sandbox ─────────────────────────────────────────
+  sandbox:
+    build:
+      context: .
+      dockerfile: Dockerfile.sandbox
+    restart: unless-stopped
+    networks:
+      - sandbox_network # ← ONLY sandbox network — NO route to db
+    cap_drop:
+      - ALL # drop every Linux capability
+    cap_add:
+      - SYS_ADMIN # required for Chromium's user namespace sandbox
+    security_opt:
+      - no-new-privileges:true # prevent privilege escalation
+    read_only: true # read-only root filesystem
+    tmpfs:
+      - /tmp:size=256m # writable tmp for Chromium profile data
+    deploy:
+      resources:
+        limits:
+          memory: 1g # hard memory cap — prevents runaway tabs
+          cpus: "1.0"
+
+# ── Networks ──────────────────────────────────────────────────────────────
+networks:
+  core_network:
+    driver: bridge
+    internal: false # api needs outbound for Gemini / CheckPhish
+  sandbox_network:
+    driver: bridge
+    internal: true # fully air-gapped from the host network
+
+# ── Volumes ───────────────────────────────────────────────────────────────
+volumes:
+  pgdata:

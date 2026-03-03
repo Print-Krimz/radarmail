@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* ── RadarMail Extension Popup ────────────────────────────────────────── */
+
+:root {
+  --rm-bg-primary: #0a0f1c;
+  --rm-bg-card: rgba(15, 23, 42, 0.85);
+  --rm-border: rgba(99, 102, 241, 0.25);
+  --rm-text-primary: #e2e8f0;
+  --rm-text-muted: #94a3b8;
+  --rm-accent: #818cf8;
+  --rm-safe: #34d399;
+  --rm-suspicious: #fbbf24;
+  --rm-malicious: #f87171;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 380px;
+  min-height: 480px;
+  font-family:
+    "Inter",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--rm-bg-primary);
+  color: var(--rm-text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Glassmorphism card ──────────────────────────────────────────────── */
+
+.radar-card {
+  background: var(--rm-bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--rm-border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+/* ── Score ring ──────────────────────────────────────────────────────── */
+
+.score-ring {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.score-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 4px;
+  background: conic-gradient(
+    var(--ring-color, var(--rm-accent)) var(--ring-pct, 0%),
+    rgba(255, 255, 255, 0.08) 0%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* ── Spinner ─────────────────────────────────────────────────────────── */
+
+@keyframes radar-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(129, 140, 248, 0.2);
+  border-top-color: var(--rm-accent);
+  border-radius: 50%;
+  animation: radar-spin 0.8s linear infinite;
+}
+
+/* ── Pulse glow ──────────────────────────────────────────────────────── */
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ── Flag badges ─────────────────────────────────────────────────────── */
+
+.flag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.flag-badge--critical {
+  background: rgba(248, 113, 113, 0.2);
+  color: #fca5a5;
+}
+.flag-badge--high {
+  background: rgba(251, 146, 60, 0.2);
+  color: #fdba74;
+}
+.flag-badge--medium {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fde68a;
+}
+.flag-badge--low {
+  background: rgba(52, 211, 153, 0.2);
+  color: #86efac;
+}

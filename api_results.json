@@ -1,0 +1,20 @@
+{
+  "vt": {
+    "url": "https://www.google.com",
+    "malicious": 0,
+    "suspicious": 0,
+    "harmless": 67,
+    "undetected": 27
+  },
+  "cp": {
+    "job_id": "8cd6402d-58a1-46ae-8d8f-2a125d387542",
+    "status": "DONE",
+    "url": "https://www.google.com/",
+    "url_sha256": "d0e196a0c25d35dd0a84593cbae0f38333aa58529936444ea26453eab28dfc86",
+    "disposition": "clean",
+    "brand": "unknown",
+    "scan_start_ts": 1772369166824,
+    "scan_end_ts": 1772369166833,
+    "error": false
+  }
+}

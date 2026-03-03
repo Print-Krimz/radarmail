@@ -1,0 +1,107 @@
+﻿[36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32mΓ£ô[39m 206 modules transformed.
+node.exe : 
+[31mΓ£ù[39m Build 
+failed in 1.10s
+At line:1 char:1
++ & "C:\nvm4w\nodejs/no
+de.exe" "C:\nvm4w\nodej
+s/node_modules/npm/bin/
+np ...
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: ([31mΓ£ù[39m   
+  Build failed in 1    
+.10s:String) [], R    
+emoteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+[31merror during 
+build:
+[31m[vite]: Rollup 
+failed to resolve 
+import "react-is" from 
+"C:/Users/cnico/OneDriv
+e/Desktop/radar/extensi
+on/node_modules/rechart
+s/es6/util/ReactUtils.j
+s".
+This is most likely 
+unintended because it 
+can break your 
+application at runtime.
+If you do want to 
+externalize this 
+module explicitly add 
+it to
+`build.rollupOptions.ex
+ternal`[31m
+    at viteLog (file://
+/C:/Users/cnico/OneDriv
+e/Desktop/radar/extensi
+on/node_modules/vite/di
+st/node/chunks/config.j
+s:33635:57)
+    at file:///C:/Users
+/cnico/OneDrive/Desktop
+/radar/extension/node_m
+odules/vite/dist/node/c
+hunks/config.js:33669:7
+3
+    at onwarn (file:///
+C:/Users/cnico/OneDrive
+/Desktop/radar/extensio
+n/node_modules/@vitejs/
+plugin-react/dist/index
+.js:76:7)
+    at file:///C:/Users
+/cnico/OneDrive/Desktop
+/radar/extension/node_m
+odules/vite/dist/node/c
+hunks/config.js:33669:2
+8
+    at onRollupLog (fil
+e:///C:/Users/cnico/One
+Drive/Desktop/radar/ext
+ension/node_modules/vit
+e/dist/node/chunks/conf
+ig.js:33664:63)
+    at onLog (file:///C
+:/Users/cnico/OneDrive/
+Desktop/radar/extension
+/node_modules/vite/dist
+/node/chunks/config.js:
+33467:4)
+    at file:///C:/Users
+/cnico/OneDrive/Desktop
+/radar/extension/node_m
+odules/rollup/dist/es/s
+hared/node-entry.js:209
+81:32
+    at Object.logger 
+[as onLog] (file:///C:/
+Users/cnico/OneDrive/De
+sktop/radar/extension/n
+ode_modules/rollup/dist
+/es/shared/node-entry.j
+s:22968:9)
+    at ModuleLoader.han
+dleInvalidResolvedId (f
+ile:///C:/Users/cnico/O
+neDrive/Desktop/radar/e
+xtension/node_modules/r
+ollup/dist/es/shared/no
+de-entry.js:21712:26)
+    at file:///C:/Users
+/cnico/OneDrive/Desktop
+/radar/extension/node_m
+odules/rollup/dist/es/s
+hared/node-entry.js:216
+70:26[39m
